@@ -42,7 +42,13 @@ self.addEventListener('fetch', (evento) => {
 
   if (peticion.mode === 'navigate') {
     evento.respondWith(
-      fetch(peticion)
+      /*
+       * GitHub Pages manda el HTML con max-age=600, así que sin pedir nada
+       * especial un despliegue tarda hasta diez minutos en verse. Con
+       * 'no-cache' se le pregunta al servidor en cada visita: si no cambió
+       * responde 304 y no cuesta casi nada, y si cambió se ve enseguida.
+       */
+      fetch(peticion.url, { cache: 'no-cache', credentials: 'same-origin' })
         .then((respuesta) => {
           if (respuesta.ok) {
             const copia = respuesta.clone();
