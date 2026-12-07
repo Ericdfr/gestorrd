@@ -1,19 +1,185 @@
 <!doctype html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#f6f7f3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0d1620" media="(prefers-color-scheme: dark)" />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-    <meta name="description" content="Controla tus pesos y tus dólares en una sola app." />
-    <title>GestorRD</title>
-    <script type="module" crossorigin src="./assets/index-DMPBGt-K.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-B5es7rD4.css">
-  </head>
-  <body>
-    <div id="root"></div>
-  </body>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GestorRD · Tus pesos y tus dólares en un solo lugar</title>
+<meta name="description" content="App de finanzas personales para quien vive entre República Dominicana y Estados Unidos. Lleva pesos y dólares a la vez, sin que tus datos salgan de tu teléfono.">
+<meta name="theme-color" content="#f6f7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1620" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:title" content="GestorRD">
+<meta property="og:description" content="Tus pesos y tus dólares en un solo lugar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://gestorrd.com">
+
+<link rel="preload" as="font" type="font/woff2" href="/fuentes/plex-sans-400.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="/fuentes/plex-mono-500.woff2" crossorigin>
+
+<style>
+@font-face{font-family:'Plex Sans';src:url('/fuentes/plex-sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url('/fuentes/plex-sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url('/fuentes/plex-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --papel:#f6f7f3; --superficie:#fff; --tinta:#10233a; --media:#4a5c70; --suave:#8294a6;
+  --linea:#e0e4dc; --azul:#1b4d8f; --verde:#0e8f6b;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --papel:#0d1620; --superficie:#15212e; --tinta:#eef2f6; --media:#aebcc9; --suave:#7e8e9d;
+    --linea:#223141; --azul:#6fa3e3; --verde:#3fc49c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--papel); color:var(--tinta);
+  font-family:'Plex Sans',system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.6; padding:0 22px;
+  -webkit-font-smoothing:antialiased;
+}
+.hoja{max-width:36rem; margin:0 auto; padding:56px 0 72px}
+
+/* ---- La cabecera: el saldo, tal como lo enseña la app ---- */
+.marca{display:flex; align-items:center; gap:10px; margin-bottom:52px}
+.marca img{width:34px; height:34px; border-radius:8px}
+.marca span{font-weight:600; letter-spacing:-0.01em}
+
+.saldo{
+  background:var(--superficie); border:1px solid var(--linea); border-radius:14px;
+  padding:22px 24px 20px; margin-bottom:30px;
+}
+.saldo__etiqueta{color:var(--suave); font-size:14px}
+.saldo__cifra{
+  font-family:'Plex Mono',ui-monospace,monospace; font-weight:500;
+  font-size:clamp(34px,10vw,46px); letter-spacing:-0.02em; line-height:1.1; margin:2px 0 14px;
+}
+.saldo__cifra small{font-size:0.46em; color:var(--suave); margin-right:0.35em; letter-spacing:0}
+.saldo__regla{border:0; border-top:1px solid var(--linea); margin:0 0 12px}
+.saldo__cambio{
+  display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:space-between;
+  color:var(--suave); font-size:14px;
+}
+.saldo__cambio b{font-family:'Plex Mono',monospace; font-weight:500; color:var(--media)}
+
+h1{font-size:clamp(27px,6.5vw,34px); line-height:1.25; letter-spacing:-0.02em; font-weight:600; margin-bottom:14px}
+.entrada{color:var(--media); margin-bottom:30px}
+
+.bajar{
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--azul); color:var(--papel); text-decoration:none;
+  font-weight:600; font-size:16px; padding:14px 24px; border-radius:11px;
+}
+@media (prefers-color-scheme:dark){ .bajar{color:#0d1620} }
+.bajar:hover{opacity:.9}
+.bajo-boton{color:var(--suave); font-size:14px; margin-top:12px}
+
+h2{
+  font-size:13px; font-weight:600; color:var(--suave); margin:56px 0 4px;
+  letter-spacing:0.01em;
+}
+dl{margin:0}
+dt{font-weight:600; margin-top:22px}
+dd{color:var(--media); margin-top:3px}
+
+.franja{
+  background:var(--superficie); border:1px solid var(--linea); border-radius:14px;
+  padding:20px 22px; margin-top:22px;
+}
+.franja p + p{margin-top:10px}
+.franja a{color:var(--azul)}
+
+footer{
+  margin-top:64px; padding-top:20px; border-top:1px solid var(--linea);
+  color:var(--suave); font-size:14px; display:flex; flex-wrap:wrap; gap:6px 18px;
+}
+footer a{color:var(--suave)}
+</style>
+</head>
+<body>
+<main class="hoja">
+
+  <div class="marca">
+    <img src="/apple-touch-icon.png" alt="">
+    <span>GestorRD</span>
+  </div>
+
+  <div class="saldo">
+    <p class="saldo__etiqueta">Disponible para gastar</p>
+    <p class="saldo__cifra"><small>US$</small>1,240.50</p>
+    <hr class="saldo__regla">
+    <p class="saldo__cambio">
+      <span>Equivale a <b>RD$ 74,610.07</b></span>
+      <span>El dólar hoy <b>RD$60.15</b></span>
+    </p>
+  </div>
+
+  <h1>Tus pesos y tus dólares, en un solo lugar.</h1>
+  <p class="entrada">
+    Una app de finanzas para quien vive entre República Dominicana y Estados Unidos.
+    Lleva las dos monedas a la vez, con la tasa del día en que pasó cada cosa.
+  </p>
+
+  <a class="bajar" href="https://apps.apple.com/app/id6791263189">Bájala para iPhone</a>
+  <p class="bajo-boton">Gratis. Lo esencial para llevar tus cuentas no cuesta nada.</p>
+
+  <h2>Qué hace</h2>
+  <dl>
+    <dt>Apunta un gasto en segundos</dt>
+    <dd>Porque se hace de pie, en la caja de un colmado. Monto, en qué fue, con qué pagaste.</dd>
+
+    <dt>Sabe lo que de verdad puedes gastar</dt>
+    <dd>El número grande ya descuenta lo que tienes apartado en metas, para que no te lo gastes dos veces.</dd>
+
+    <dt>Lee tus gastos de una foto</dt>
+    <dd>Fotografía la lista de movimientos de tu banco y los saca todos. El texto lo lee tu propio teléfono.</dd>
+
+    <dt>Se entera cuando pagas con el teléfono</dt>
+    <dd>Pagas acercando el iPhone en una tienda y la app te pregunta si lo registra. De un toque.</dd>
+
+    <dt>Cuentas, tarjetas, deudas y metas</dt>
+    <dd>Presupuestos por categoría, pagos fijos que se repiten solos y avisos antes de que te toque pagar.</dd>
+  </dl>
+
+  <h2>Qué no hace</h2>
+  <dl>
+    <dt>No lee tu banco</dt>
+    <dd>No le pedimos tus claves ni nos conectamos a tu cuenta. Tú le dices lo que pasó, o lo sacas de una foto o de tu estado de cuenta.</dd>
+
+    <dt>No manda tus datos a ninguna parte</dt>
+    <dd>Todo vive en tu teléfono. La copia en la nube existe, pero es opcional y la enciendes tú.</dd>
+  </dl>
+
+  <h2>¿La usabas en el navegador?</h2>
+  <div class="franja">
+    <p>
+      GestorRD ahora vive en el iPhone. En el navegador no se puede hacer lo que de verdad
+      sirve —leer fotos, avisarte cuando pagas, los recordatorios— así que ahí nos quedamos cortos.
+    </p>
+    <p>
+      Tus datos siguen donde estaban. <a href="/app/">Entra aquí</a>, ve a
+      Ajustes y baja tu respaldo a un archivo para llevártelo.
+    </p>
+  </div>
+
+  <h2>Escríbenos</h2>
+  <div class="franja">
+    <p>
+      Si algo no funciona, si falta algo o si quieres que borremos tu cuenta:
+      <a href="mailto:ericfermin25@icloud.com">ericfermin25@icloud.com</a>.
+      Contestamos nosotros, no un robot.
+    </p>
+  </div>
+
+  <footer>
+    <span>GestorRD</span>
+    <a href="https://apps.apple.com/app/id6791263189">App Store</a>
+    <a href="/privacidad/">Privacidad</a>
+    <a href="/app/">Entrar a la versión web</a>
+  </footer>
+
+</main>
+</body>
 </html>

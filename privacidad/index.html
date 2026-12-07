@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Privacidad · GestorRD</title>
+<meta name="description" content="Qué hace GestorRD con tus datos, en lenguaje claro.">
+<meta name="theme-color" content="#f6f7f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1620" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.png" sizes="32x32">
+<link rel="preload" as="font" type="font/woff2" href="/fuentes/plex-sans-400.woff2" crossorigin>
+<style>
+@font-face{font-family:'Plex Sans';src:url('/fuentes/plex-sans-400.woff2') format('woff2');font-weight:400;font-display:swap}
+@font-face{font-family:'Plex Sans';src:url('/fuentes/plex-sans-600.woff2') format('woff2');font-weight:600;font-display:swap}
+@font-face{font-family:'Plex Mono';src:url('/fuentes/plex-mono-500.woff2') format('woff2');font-weight:500;font-display:swap}
+
+:root{
+  --papel:#f6f7f3; --superficie:#fff; --tinta:#10233a; --media:#4a5c70; --suave:#8294a6;
+  --linea:#e0e4dc; --azul:#1b4d8f; --verde:#0e8f6b;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --papel:#0d1620; --superficie:#15212e; --tinta:#eef2f6; --media:#aebcc9; --suave:#7e8e9d;
+    --linea:#223141; --azul:#6fa3e3; --verde:#3fc49c;
+  }
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  background:var(--papel); color:var(--tinta);
+  font-family:'Plex Sans',system-ui,-apple-system,sans-serif;
+  font-size:17px; line-height:1.6; padding:0 22px;
+  -webkit-font-smoothing:antialiased;
+}
+.hoja{max-width:36rem; margin:0 auto; padding:56px 0 72px}
+
+/* ---- La cabecera: el saldo, tal como lo enseña la app ---- */
+.marca{display:flex; align-items:center; gap:10px; margin-bottom:52px}
+.marca img{width:34px; height:34px; border-radius:8px}
+.marca span{font-weight:600; letter-spacing:-0.01em}
+
+.saldo{
+  background:var(--superficie); border:1px solid var(--linea); border-radius:14px;
+  padding:22px 24px 20px; margin-bottom:30px;
+}
+.saldo__etiqueta{color:var(--suave); font-size:14px}
+.saldo__cifra{
+  font-family:'Plex Mono',ui-monospace,monospace; font-weight:500;
+  font-size:clamp(34px,10vw,46px); letter-spacing:-0.02em; line-height:1.1; margin:2px 0 14px;
+}
+.saldo__cifra small{font-size:0.46em; color:var(--suave); margin-right:0.35em; letter-spacing:0}
+.saldo__regla{border:0; border-top:1px solid var(--linea); margin:0 0 12px}
+.saldo__cambio{
+  display:flex; flex-wrap:wrap; gap:4px 14px; justify-content:space-between;
+  color:var(--suave); font-size:14px;
+}
+.saldo__cambio b{font-family:'Plex Mono',monospace; font-weight:500; color:var(--media)}
+
+h1{font-size:clamp(27px,6.5vw,34px); line-height:1.25; letter-spacing:-0.02em; font-weight:600; margin-bottom:14px}
+.entrada{color:var(--media); margin-bottom:30px}
+
+.bajar{
+  display:inline-flex; align-items:center; gap:9px;
+  background:var(--azul); color:var(--papel); text-decoration:none;
+  font-weight:600; font-size:16px; padding:14px 24px; border-radius:11px;
+}
+@media (prefers-color-scheme:dark){ .bajar{color:#0d1620} }
+.bajar:hover{opacity:.9}
+.bajo-boton{color:var(--suave); font-size:14px; margin-top:12px}
+
+h2{
+  font-size:13px; font-weight:600; color:var(--suave); margin:56px 0 4px;
+  letter-spacing:0.01em;
+}
+dl{margin:0}
+dt{font-weight:600; margin-top:22px}
+dd{color:var(--media); margin-top:3px}
+
+.franja{
+  background:var(--superficie); border:1px solid var(--linea); border-radius:14px;
+  padding:20px 22px; margin-top:22px;
+}
+.franja p + p{margin-top:10px}
+.franja a{color:var(--azul)}
+
+footer{
+  margin-top:64px; padding-top:20px; border-top:1px solid var(--linea);
+  color:var(--suave); font-size:14px; display:flex; flex-wrap:wrap; gap:6px 18px;
+}
+footer a{color:var(--suave)}
+</style>
+<style>
+  .hoja{max-width:34rem}
+  h1{margin-bottom:6px}
+  .fecha{color:var(--suave); font-size:14px; margin-bottom:34px}
+  h2{margin:40px 0 8px; font-size:17px; color:var(--tinta); text-transform:none}
+  p + p{margin-top:12px}
+  p{color:var(--media)}
+  ul{margin:10px 0 0 20px; color:var(--media)}
+  li{margin-bottom:6px}
+  .volver{display:inline-block; margin-bottom:34px; color:var(--azul); text-decoration:none; font-size:15px}
+</style>
+</head>
+<body>
+<main class="hoja">
+<a class="volver" href="/">&larr; GestorRD</a>
+
+<h1>Privacidad</h1>
+<p class="fecha">Actualizada el 7 de diciembre de 2026</p>
+
+<p>
+  GestorRD es una app para llevar tus cuentas. Esta p&aacute;gina dice qu&eacute; hace con tus
+  datos, sin rodeos.
+</p>
+
+<h2>Tus movimientos viven en tu tel&eacute;fono</h2>
+<p>
+  Todo lo que registras &mdash;ingresos, gastos, cuentas, tarjetas, deudas, metas y
+  presupuestos&mdash; se guarda en tu propio tel&eacute;fono. La app funciona entera sin
+  cuenta y sin conexi&oacute;n.
+</p>
+
+<h2>La copia en la nube es opcional y la enciendes t&uacute;</h2>
+<p>
+  Si creas una cuenta, puedes guardar una copia de tus datos fuera del tel&eacute;fono para
+  recuperarla si lo pierdes o lo cambias. Esa copia se guarda en Supabase, que es el
+  servicio donde vive nuestra base de datos.
+</p>
+<p>Cuando subes una copia se guarda:</p>
+<ul>
+  <li>Tus movimientos, cuentas, presupuestos, deudas y metas, tal como est&aacute;n en la app.</li>
+  <li>El correo con el que entraste y la fecha de la copia.</li>
+  <li>Cu&aacute;ntos movimientos tiene y de qu&eacute; tipo de tel&eacute;fono vino, para que puedas
+      distinguir una copia de otra.</li>
+</ul>
+<p>
+  Nadie m&aacute;s puede leer tu copia: la base de datos solo deja a cada cuenta ver la suya.
+  Si no enciendes la copia, no sale nada de tu tel&eacute;fono.
+</p>
+
+<h2>Entrar es con Apple</h2>
+<p>
+  La cuenta se crea con Iniciar sesi&oacute;n con Apple. No pedimos ni guardamos
+  contrase&ntilde;as. Si usas &laquo;Esconder mi correo&raquo;, nosotros recibimos la
+  direcci&oacute;n que Apple nos da, no la tuya.
+</p>
+
+<h2>Las fotos no salen de tu tel&eacute;fono</h2>
+<p>
+  Cuando lees un gasto de una foto, el texto lo lee el propio iPhone con el lector que trae
+  iOS. La foto no se env&iacute;a a ninguna parte ni se guarda: de ella sale el monto, el
+  comercio y la fecha, y lo que registras es lo que t&uacute; confirmes.
+</p>
+
+<h2>No nos conectamos a tu banco</h2>
+<p>
+  GestorRD no tiene acceso a tus cuentas bancarias y nunca te pide las claves del banco.
+  Lo que sabe es lo que t&uacute; le dices, lo que sacas de una foto o lo que importas de tu
+  propio estado de cuenta.
+</p>
+
+<h2>No te rastreamos</h2>
+<p>
+  La app no lleva anal&iacute;tica, ni publicidad, ni c&oacute;digo de terceros que siga lo
+  que haces. No vendemos ni compartimos tus datos con nadie.
+</p>
+
+<h2>Lo &uacute;nico que consultamos fuera</h2>
+<p>
+  Para convertir entre pesos y d&oacute;lares, la app consulta la tasa del d&iacute;a en un
+  servicio p&uacute;blico de tasas de cambio. Esa consulta solo pregunta cu&aacute;nto vale el
+  d&oacute;lar; no lleva ning&uacute;n dato tuyo.
+</p>
+
+<h2>Las suscripciones las cobra Apple</h2>
+<p>
+  Las funciones de pago se compran dentro de la app, a trav&eacute;s de Apple. Nosotros no
+  vemos ni guardamos los datos de tu tarjeta.
+</p>
+
+<h2>Borrar tus datos</h2>
+<p>
+  Desde Ajustes puedes borrar todo lo de la app en tu tel&eacute;fono, y tambi&eacute;n borrar
+  tu copia de la nube. Si quieres que eliminemos tu cuenta por completo,
+  escr&iacute;benos a <a href="mailto:ericfermin25@icloud.com">ericfermin25@icloud.com</a> y lo hacemos.
+</p>
+
+<h2>Menores</h2>
+<p>GestorRD no est&aacute; dirigida a menores de 13 a&ntilde;os.</p>
+
+<h2>Si esto cambia</h2>
+<p>
+  Si en alg&uacute;n momento la app empieza a hacer algo distinto con tus datos, esta
+  p&aacute;gina cambia antes y con la fecha de arriba actualizada.
+</p>
+
+<h2>Contacto</h2>
+<p><a href="mailto:ericfermin25@icloud.com">ericfermin25@icloud.com</a></p>
+
+<footer>
+  <a href="/">GestorRD</a>
+  <a href="https://apps.apple.com/app/id6791263189">App Store</a>
+</footer>
+</main>
+</body>
+</html>
